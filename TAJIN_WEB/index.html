@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>TAJÍN® México | Historia y Legado</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #fffdf7;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* CONTENEDOR PRINCIPAL RESPONSIVO */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========== NAVBAR MEJORADA ========== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    padding: 15px 20px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.navbar-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* LOGO RESPONSIVO */
+.navbar-inner img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* MENÚ HORIZONTAL RESPONSIVO */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.navbar.solid .menu a {
+    color: #d50000;
+}
+
+.navbar.transparent { 
+    background: transparent; 
+}
+
+.navbar.solid {
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* HERO SECTION - FULL RESPONSIVE */
+.hero {
+    min-height: 70vh;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px 60px;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url('assets/img/1.png') center/cover no-repeat;
+    background-attachment: scroll;
+}
+
+.hero img {
+    width: 150px;
+    max-width: 45%;
+    height: auto;
+    border: 3px solid white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* SECCIONES GENERALES */
+.section {
+    padding: 60px 0;
+}
+
+.title {
+    text-align: center;
+    color: #d50000;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    margin-bottom: 10px;
+}
+
+.divider {
+    width: 70px;
+    height: 4px;
+    background: #d50000;
+    margin: 10px auto 30px;
+    border-radius: 2px;
+}
+
+/* FLEX GRID RESPONSIVO (sin errores) */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.col-6 {
+    flex: 1 1 calc(50% - 30px);
+    min-width: 280px;
+}
+
+.col-4 {
+    flex: 1 1 calc(33.333% - 30px);
+    min-width: 260px;
+}
+
+.mt-5 { margin-top: 30px; }
+
+/* HISTORIA PRO */
+.historia-pro { 
+    background: #fffaf0; 
+}
+
+.historia-img {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease;
+}
+
+.historia-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.historia-img:hover img {
+    transform: scale(1.03);
+}
+
+.historia-texto-pro {
+    line-height: 1.7;
+    color: #2c2c2c;
+    font-size: 1rem;
+}
+
+.historia-texto-pro .intro {
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+    font-weight: 500;
+    color: #a00;
+}
+
+.historia-texto-pro p {
+    margin-bottom: 16px;
+}
+
+.historia-texto-pro strong {
+    color: #d50000;
+    font-weight: 700;
+}
+
+.frase-final {
+    margin-top: 25px;
+    font-style: italic;
+    border-left: 4px solid #d50000;
+    padding-left: 18px;
+    font-weight: 500;
+    color: #5a3e2b;
+}
+
+/* BANNER SEPARADOR RESPONSIVO */
+.banner-separador {
+    height: auto;
+    min-height: 160px;
+    background: url('assets/img/banner.png') center/cover no-repeat fixed;
+    background-attachment: scroll;
+}
+
+.overlay {
+    background: rgba(213,0,0,0.75);
+    width: 100%;
+    height: 100%;
+    min-height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.overlay h2 {
+    color: white;
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* CARDS GENÉRICAS */
+.card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.2s;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+}
+
+.card-body {
+    padding: 18px;
+}
+
+/* FOOTER */
+footer {
+    background: #d50000;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ========== SECCIÓN IMPACTO GLOBAL (mejorada) ========== */
+.impacto {
+    background: linear-gradient(135deg, #d50000, #e63e3e);
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.impacto-title {
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.impacto-sub {
+    opacity: 0.92;
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    margin-bottom: 45px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.impacto-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 0 auto;
+}
+
+.impacto-card {
+    background: white;
+    color: #d50000;
+    padding: 25px 15px;
+    border-radius: 24px;
+    width: calc(25% - 25px);
+    min-width: 200px;
+    flex: 1 1 200px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.impacto-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+}
+
+.impacto-logo {
+    width: 55px;
+    height: auto;
+    margin-bottom: 15px;
+    filter: brightness(0) saturate(100%) invert(18%) sepia(97%) saturate(5000%) hue-rotate(350deg);
+}
+
+.impacto-card h3 {
+    font-size: 1.7rem;
+    margin: 12px 0 8px;
+    font-weight: 800;
+}
+
+.impacto-card p {
+    font-size: 0.9rem;
+    color: #4a4a4a;
+    font-weight: 500;
+    margin: 0;
+}
+
+
+@media (max-width: 992px) {
+    .col-6 {
+        flex: 1 1 calc(50% - 25px);
+    }
+    .navbar-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+    .menu {
+        justify-content: center;
+        gap: 12px;
+    }
+    .menu a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 16px;
+    }
+    .navbar-inner {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .menu {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .menu a {
+        font-size: 11px;
+        white-space: normal;
+        text-align: center;
+    }
+    .hero {
+        min-height: 55vh;
+        padding-top: 100px;
+    }
+    .hero img {
+        width: 120px;
+    }
+    .section {
+        padding: 45px 0;
+    }
+    .row {
+        gap: 25px;
+    }
+    .col-6, .col-4 {
+        flex: 1 1 100%;
+    }
+    .historia-texto-pro {
+        font-size: 0.95rem;
+    }
+    .impacto-grid {
+        gap: 20px;
+    }
+    .impacto-card {
+        width: calc(50% - 20px);
+        min-width: 160px;
+    }
+    .banner-separador {
+        min-height: 130px;
+    }
+    .overlay {
+        min-height: 130px;
+    }
+}
+
+@media (max-width: 580px) {
+    .menu a {
+        font-size: 10px;
+        padding: 4px 6px;
+    }
+    .navbar-inner img {
+        height: 35px;
+    }
+    .hero {
+        min-height: 45vh;
+        padding-top: 85px;
+    }
+    .title {
+        font-size: 1.6rem;
+    }
+    .impacto-card {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+    }
+    .impacto-card h3 {
+        font-size: 1.5rem;
+    }
+    .frase-final {
+        font-size: 0.9rem;
+    }
+    .container {
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu {
+        gap: 8px;
+    }
+    .menu a {
+        font-size: 9px;
+        white-space: normal;
+        word-break: keep-all;
+    }
+    .navbar.solid .menu a {
+        color: #d50000;
+    }
+    .hero img {
+        width: 100px;
+    }
+    .impacto-title {
+        font-size: 1.7rem;
+    }
+    .overlay h2 {
+        font-size: 1.4rem;
+    }
+    /* Estilos para las nuevas secciones */
+.historia-item {
+    margin-bottom: 60px;
+}
+
+.flex-reverse-mobile {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.card-mision, .card-vision {
+    transition: transform 0.3s ease;
+}
+
+.card-mision:hover, .card-vision:hover {
+    transform: translateY(-5px);
+}
+
+.valor-card {
+    transition: all 0.3s ease;
+}
+
+.valor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.valor-img img {
+    transition: transform 0.4s ease;
+}
+
+.valor-card:hover .valor-img img {
+    transform: scale(1.05);
+}
+
+/* Responsive para nuevas secciones */
+@media (max-width: 768px) {
+    .flex-reverse-mobile {
+        flex-direction: column-reverse;
+    }
+    
+    .card-mision, .card-vision {
+        margin-bottom: 25px;
+    }
+    
+    .valores-grid {
+        flex-direction: column;
+    }
+    
+    .valor-card {
+        max-width: 100%;
+    }
+    
+    .historia-item {
+        margin-bottom: 40px;
+    }
+}
+/* Estilos para nuevas secciones */
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+}
+
+.producto-card:hover .producto-img img {
+    transform: scale(1.05);
+}
+
+.presencia-datos div {
+    transition: transform 0.3s ease;
+}
+
+.presencia-datos div:hover {
+    transform: scale(1.05);
+}
+
+.cita-cultural {
+    transition: all 0.3s ease;
+}
+
+.cita-cultural:hover {
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+    .col-4 {
+        flex: 0 0 100%;
+        margin-bottom: 20px;
+    }
+    
+    .presencia-datos div {
+        width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 480px) {
+    .presencia-datos div {
+        width: 100%;
+    }
+}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR CORREGIDA Y RESPONSIVA -->
+<div class="navbar transparent" id="navbar">
+    <div class="navbar-inner">
+        <img src="assets/img/tajin.png" alt="Tajin Logo" loading="lazy">
+        <div class="menu">
+            <a href="#historia">¿Qué buscamos transmitir?</a>
+            <a href="#usos">Origen</a>
+            <a href="#etica">Ética</a>
+            <a href="#expansion">Expansión</a>
+            <a href="#innovacion">Innovación</a>
+        </div>
+    </div>
+</div>
+
+<!-- HERO CON IMAGEN -->
+<section class="hero">
+    <img src="assets/img/tajin.png" alt="Tajín esencia" loading="lazy">
+</section>
+
+<!-- BANNER 1 -->
+<section class="banner-separador">
+    <div class="overlay">
+        <h2>LA HISTORIA DE TAJÍN</h2>
+    </div>
+</section>
+
+<!-- SECCIÓN 1: QUÉ BUSCAMOS TRANSMITIR -->
+<section class="section historia-pro" id="historia">
+    <div class="container">
+        <h2 class="title">¿Qué buscamos transmitir?</h2>
+        <div class="divider"></div>
+        <div class="row mt-5">
+            <div class="col-6">
+                <div class="historia-img">
+                    <img src="assets/img/3.png" alt="Historia Tajín" loading="lazy">
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="historia-texto-pro">
+                    <p class="intro">Nuestra página no solo resume una historia de éxito comercial; busca proyectar las lecciones de vida y negocio que Horacio compartió.</p>
+                    <p><strong>La Ética como Cimiento:</strong> Cómo la integridad personal salvó a una empresa de la quiebra de 70 millones de dólares.</p>
+                    <p><strong>La Resiliencia Mexicana:</strong> El camino de esfuerzo desde vender en una pickup en Houston hasta conquistar 65 países.</p>
+                    <p><strong>Innovación con Propósito:</strong> La creación de una "Love Brand".</p>
+                    <p class="frase-final">"Los sueños, con valores y trabajo, se convierten en realidad."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BANNER 2 -->
+<section class="banner-separador">
+    <div class="overlay">
+        <h2>LA HISTORIA DE TAJÍN</h2>
+    </div>
+</section>
+
+<!-- SECCIÓN 2: ORIGEN Y PRIMEROS FRACASOS -->
+<section class="section" id="usos">
+    <div class="container">
+        <h2 class="title">El Origen y los Primeros Fracasos</h2>
+        <div class="divider"></div>
+        <div class="row mt-5">
+            <div class="col-6">
+                <div class="historia-texto-pro">
+                    <p><strong>Inspiración familiar:</strong> La receta original de la salsa en polvo fue inspirada por su abuela, quien preparaba una mezcla de chiles secos, limón y sal para la familia.</p>
+                    <p><strong>Emprendimientos previos:</strong> Antes del éxito, Horacio tuvo un rancho de chayotes, una taquería y una comercializadora de granos como arroz, frijol y azúcar para Conasupo.</p>
+                    <p><strong>La gran crisis de 1994-95:</strong> La empresa llegó a tener 15 negocios distintos, pero debido a la falta de enfoque y la crisis económica en México, enfrentaron una quiebra con una deuda de 70 millones de dólares. Para poder salir adelante, tuvieron que entregar casi todos sus bienes, incluyendo terrenos, maquinaria y vehículos.</p>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="historia-img">
+                    <img src="assets/img/4.png" alt="Origen Tajín" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BANNER 3 -->
+<section class="banner-separador">
+    <div class="overlay">
+        <h2>LA HISTORIA DE TAJÍN</h2>
+    </div>
+</section>
+
+<!-- SECCIÓN 3: ÉTICA Y RESILIENCIA -->
+<section class="section" id="etica">
+    <div class="container">
+        <h2 class="title">Ética y Resiliencia: "El deber ser"</h2>
+        <div class="divider"></div>
+        <div class="row mt-5">
+            <div class="col-6">
+                <div class="historia-img">
+                    <img src="assets/img/5.png" alt="Ética Tajín" loading="lazy">
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="historia-texto-pro">
+                    <p><strong>El extravío de los pagarés:</strong> En un momento crítico, el banco perdió los pagarés físicos de su deuda. Legalmente, Horacio y su socio podrían haber negado la deuda, pero decidieron firmar nuevos documentos para pagar cada centavo, guiados por los valores del "deber ser" inculcados por sus padres.</p>
+                    <p><strong>Separación Vida-Trabajo:</strong> Su padre le enseñó una disciplina mental estricta: dejar los problemas de la casa en la casa y los del trabajo en el trabajo. Incluso en plena quiebra, mantenía espacios personales para desconectarse y conservar la claridad mental.</p>
+                    <p class="frase-final">"La integridad es hacer lo correcto, incluso cuando nadie te está viendo."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BANNER 4 -->
+<section class="banner-separador">
+    <div class="overlay">
+        <h2>LA HISTORIA DE TAJÍN</h2>
+    </div>
+</section>
+
+<!-- SECCIÓN 4: CONQUISTA DE ESTADOS UNIDOS -->
+<section class="section" id="expansion">
+    <div class="container">
+        <h2 class="title">La Conquista de Estados Unidos</h2>
+        <div class="divider"></div>
+        <div class="row mt-5">
+            <div class="col-6">
+                <div class="historia-texto-pro">
+                    <p><strong>El inicio en una pickup:</strong> Horacio se mudó a Houston con su familia y comenzó vendiendo de tienda en tienda en una camioneta. Durante su primer año, las ventas fueron muy bajas, pero sentaron las bases de lo que vendría después.</p>
+                    <p><strong>Estrategia de "Océano Azul":</strong> En lugar de competir en el pasillo de especias, logró posicionar el Tajín en el área de frutas y verduras. Esto permitió que el producto se percibiera como un complemento natural para alimentos frescos.</p>
+                    <p><strong>Entender al consumidor:</strong> La empresa estudió al mercado estadounidense y descubrió que no buscaban "chile", sino un sazonador versátil. Adaptaron su mensaje para mostrarlo como un producto ideal para huevos, palomitas y bebidas.</p>
+                    <p class="frase-final">"No se trata solo de vender, sino de entender dónde y cómo encaja tu producto."</p>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="historia-img">
+                    <img src="assets/img/6.png" alt="Expansión Tajín" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BANNER 5 -->
+<section class="banner-separador">
+    <div class="overlay">
+        <h2>LA HISTORIA DE TAJÍN</h2>
+    </div>
+</section>
+
+<!-- SECCIÓN 5: INNOVACIÓN Y CIENCIA -->
+<section class="section" id="innovacion">
+    <div class="container">
+        <h2 class="title">Innovación y Ciencia del Sabor</h2>
+        <div class="divider"></div>
+        <div class="row mt-5">
+            <div class="col-6">
+                <div class="historia-img">
+                    <img src="assets/img/7.png" alt="Innovación Tajín" loading="lazy">
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="historia-texto-pro">
+                    <p><strong>Centro de Investigación en Tala:</strong> La empresa cuenta con su propio centro de genética de chiles, donde desarrollan sus propias semillas, principalmente del Chile de Árbol de Yahualica. Esto garantiza un sabor consistente y de alta calidad en cada producto.</p>
+                    <p><strong>El "Chilelier":</strong> Así como existen sommeliers en el mundo del vino, también cuentan con expertos capaces de identificar distintas notas de sabor en los chiles, como chocolate o tierra, además de diferenciar los tipos de picor según su intensidad y ubicación en el paladar.</p>
+                    <p><strong>Certificaciones:</strong> Su crecimiento internacional también se debe a certificaciones como Kosher y USDA Organic, lo que les permitió ingresar a mercados altamente exigentes a nivel global.</p>
+                    <p class="frase-final">"La calidad no es casualidad, es el resultado de la ciencia, la pasión y la disciplina."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN IMPACTO GLOBAL -->
+<section class="impacto" id="impacto">
+    <div class="container">
+        <h2 class="impacto-title">Impacto Global</h2>
+        <p class="impacto-sub">Datos clave que reflejan el crecimiento y alcance de la marca</p>
+        <div class="impacto-grid">
+            <div class="impacto-card">
+                <img src="assets/img/tajin.png" class="impacto-logo" alt="logo" loading="lazy">
+                <h3>850,000</h3>
+                <p>botellas producidas diariamente</p>
+            </div>
+            <div class="impacto-card">
+                <img src="assets/img/tajin.png" class="impacto-logo" alt="logo" loading="lazy">
+                <h3>+65</h3>
+                <p>países con presencia</p>
+            </div>
+            <div class="impacto-card">
+                <img src="assets/img/tajin.png" class="impacto-logo" alt="logo" loading="lazy">
+                <h3>Love Brand</h3>
+                <p>celebridades la consumen sin publicidad pagada</p>
+            </div>
+            <div class="impacto-card">
+                <img src="assets/img/tajin.png" class="impacto-logo" alt="logo" loading="lazy">
+                <h3>Impacto Social</h3>
+                <p>programas de salud impulsando el consumo de frutas y verduras</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SECCIÓN: NUESTRA HISTORIA EXTENDIDA -->
+<section class="section nuestra-historia" id="nuestra-historia">
+    <div class="container">
+        <h2 class="title">Nuestra Historia</h2>
+        <div class="divider"></div>
+
+        <!-- Historia 1 - El origen en la cocina -->
+        <div class="row historia-item mt-5">
+            <div class="col-6">
+                <div class="historia-img">
+                    <img src="assets/img/historia-2.jpg" alt="La cocina de Mamá Necha" loading="lazy">
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="historia-texto-pro">
+                    <p>Esta historia empieza en una cocina mexicana, ahí donde los olores invitan a probar mientras las abuelas sacan sus mejores recetas entre el fogón de la estufa y las ollas de barro. Es el lugar sagrado donde se transmiten las tradiciones de generación en generación, donde el amor se cocina a fuego lento y cada ingrediente cuenta una historia.</p>
+                    <p>Horacio, el fundador de TAJÍN®, era apenas un niño cuando Mamá Necha, su abuela, le preparaba una salsa con siete diferentes chiles, algo tan sabroso que cada vez que la hacía se juntaban todos en la familia a la voz de "¡Mamá Necha hizo su salsa!". Aquel momento se convertía en una celebración familiar, donde todos dejaban lo que estaban haciendo para reunirse alrededor de la mesa y disfrutar de ese sabor único que solo ella sabía preparar.</p>
+                    <p>A Horacio le encantaba aquel sabor y recuerda que uno de sus más grandes gustos de niño era ponerle esa salsa a sus elotes recién cocidos. El aroma del elote humeante combinado con la salsa de chiles de su abuela era una experiencia que marcó su infancia para siempre. Un día, mientras veía como escurría la salsa en su elote, pensó que sería genial si pudiera encontrar la forma de que todo el mundo pudiera probar esa salsa, que ese sabor tan especial no se quedara solo en la mesa familiar, sino que pudiera viajar y conquistar paladares más allá de las fronteras.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historia 2 - El nombre TAJÍN (TEXTO AMPLIADO) -->
+        <div class="row historia-item mt-5 flex-reverse-mobile">
+            <div class="col-6 order-2 order-md-1">
+                <div class="historia-texto-pro">
+                    <p><strong>El encuentro con el destino en Veracruz</strong></p>
+                    <p>Fue en un viaje por el estado de Veracruz cuando Horacio visitó la zona arqueológica de TAJÍN®, uno de los sitios más impresionantes de la cultura prehispánica en México. Mientras recorría aquel lugar sagrado, caminando entre las majestuosas pirámides y plazas que alguna vez fueron el corazón de la cultura totonaca, sintió una conexión profunda con sus raíces mexicanas.</p>
+                    <p>Quedó tan impresionado de aquellos edificios antiguos y emblemáticos de la cultura mexicana que no podía dejar de pensar en la grandeza de sus ancestros. Cada estructura, cada talla en piedra, cada rincón de aquella ciudad antigua parecía contar una historia de tradición, sabor y vida. Fue entonces cuando un guía local le reveló algo que cambiaría su destino para siempre: el significado de la palabra "AJÍ" es chile en Náhuatl, la lengua de los antiguos mexicas.</p>
+                    
+                </div>
+            </div>
+            <div class="col-6 order-1 order-md-2">
+                <div class="historia-img">
+                    <img src="assets/img/tajin1.jpg" alt="Zona arqueológica El Tajín" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- Historia 3 - Expansión internacional (TEXTO AMPLIADO) -->
+        <div class="row historia-item mt-5">
+            <div class="col-6">
+                <div class="historia-img">
+                    <img src="assets/img/historia-3.jpg" alt="Expansión internacional TAJÍN" loading="lazy">
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="historia-texto-pro">
+                    <p><strong>El salto al mercado internacional</strong></p>
+                    <p>En 1993, con el producto ya consolidado en México y con una base de consumidores leales que lo habían adoptado como parte esencial de su cocina diaria, TAJÍN® tomó una decisión audaz: cruzar la frontera y conquistar el mercado de Estados Unidos. No fue un camino fácil. Los primeros años fueron de aprendizaje constante, enfrentando las diferencias culturales, las regulaciones alimentarias y las preferencias de un consumidor completamente nuevo.</p>
+                    <p>Horacio se mudó a Houston con su familia, dejando atrás la comodidad de su país para aventurarse en tierras desconocidas. Durante su primer año, las ventas fueron muy bajas; recorría las tiendas en su camioneta, ofreciendo el producto a pequeños negocios y tratando de explicar qué era exactamente esa salsa en polvo que nadie conocía. Pero su perseverancia y convicción en la calidad de su producto lo mantuvieron firme en su objetivo.</p>
+                    <p>La estrategia que cambiaría todo fue audaz e innovadora: en lugar de competir en el pasillo de las especias, donde ya existían marcas establecidas, decidió posicionar TAJÍN® en el área de frutas y verduras.</p>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SECCIÓN: MISIÓN Y VISIÓN -->
+<section class="section mision-vision" style="background: #fffaf0;" id="mision-vision">
+    <div class="container">
+        <div class="row">
+            <div class="col-6">
+                <div class="card-mision" style="background: white; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); height: 100%;">
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <img src="assets/img/tajin.png" alt="Misión" style="width: 70px; margin-bottom: 15px;">
+                        <h3 style="color: #d50000; font-size: 1.8rem;">MISIÓN</h3>
+                    </div>
+                    <p style="font-size: 1.05rem; line-height: 1.7; color: #2c2c2c; text-align: center;">
+                        Producir y comercializar a nivel mundial productos derivados del chile, con estándares de clase mundial; promoviendo y facilitando que las familias se alimenten más sanamente, operando eficientemente con un alto sentido humano, social y de rentabilidad hacia nuestros accionistas.
+                    </p>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="card-vision" style="background: white; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); height: 100%;">
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <img src="assets/img/tajin.png" alt="Visión" style="width: 70px; margin-bottom: 15px;">
+                        <h3 style="color: #d50000; font-size: 1.8rem;">VISIÓN</h3>
+                    </div>
+                    <p style="font-size: 1.05rem; line-height: 1.7; color: #2c2c2c; text-align: center;">
+                        Ser la empresa líder mundial de productos derivados de chiles naturales, superando las expectativas de nuestros Clientes y las necesidades de nuestros Consumidores.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SECCIÓN: VALORES -->
+<section class="section valores" id="valores">
+    <div class="container">
+        <h2 class="title">Nuestros Valores</h2>
+        <div class="divider"></div>
+
+        <div class="valores-grid" style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 50px;">
+            
+            <!-- Valor 1: Nuestra Gente -->
+            <div class="valor-card" style="flex: 1; min-width: 280px; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                <div class="valor-img" style="height: 220px; overflow: hidden;">
+                    <img src="assets/img/nuestra-gente.jpg" alt="Nuestra Gente" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="valor-content" style="padding: 25px;">
+                    <h3 style="color: #d50000; margin-bottom: 15px;">NUESTRA GENTE</h3>
+                    <p style="line-height: 1.6; color: #444;">
+                        Valoramos, reconocemos y desarrollamos el potencial de nuestro equipo humano, respetando la dignidad de la persona, valorando la honestidad en el proceder y la lealtad a toda prueba.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Valor 2: Nuestra Calidad -->
+            <div class="valor-card" style="flex: 1; min-width: 280px; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                <div class="valor-img" style="height: 220px; overflow: hidden;">
+                    <img src="assets/img/nuestra-calidad.jpg" alt="Nuestra Calidad" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="valor-content" style="padding: 25px;">
+                    <h3 style="color: #d50000; margin-bottom: 15px;">NUESTRA CALIDAD</h3>
+                    <p style="line-height: 1.6; color: #444;">
+                        Ser los mejores en todo lo que somos y hacemos; liderando a través de la innovación; resultado de nuestra pasión por el consumidor.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Valor 3: Nuestro Compromiso -->
+            <div class="valor-card" style="flex: 1; min-width: 280px; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                <div class="valor-img" style="height: 220px; overflow: hidden;">
+                    <img src="assets/img/nuestro-compromiso.jpg" alt="Nuestro Compromiso" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="valor-content" style="padding: 25px;">
+                    <h3 style="color: #d50000; margin-bottom: 15px;">NUESTRO COMPROMISO</h3>
+                    <p style="line-height: 1.6; color: #444;">
+                        A través de un trabajo expedito y perseverante, lograr los resultados por encima de las expectativas en forma consistente y alineados a nuestras estrategias.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SECCIÓN 1: NUESTRO COMPROMISO CON LA SALUD -->
+<section class="section compromiso-salud" id="compromiso-salud">
+    <div class="container">
+        <h2 class="title">Compromiso con una Alimentación Saludable</h2>
+        <div class="divider"></div>
+
+        <div class="row">
+            <div class="col-6">
+                <div class="historia-img">
+                    <img src="assets/img/21.jpg" alt="Alimentación saludable con TAJÍN" loading="lazy">
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="historia-texto-pro">
+                    <p><strong>Más que un sazonador, un aliado para comer mejor</strong></p>
+                    <p>Desde sus inicios, TAJÍN® ha tenido una misión clara: promover el consumo de frutas y verduras a través del sabor. La compañía entendió desde el principio que uno de los principales obstáculos para una alimentación saludable era precisamente la falta de sabor en los alimentos naturales.</p>
+                    <p>Por eso, TAJÍN® se convirtió en ese puente que conecta a las personas con opciones nutritivas pero deliciosas. ¿A quién no se le antoja una manzana o una jícama espolvoreada con el toque ácido y picante de TAJÍN®? La marca ha logrado que millones de personas en el mundo asocien lo saludable con lo sabroso.</p>
+                    <p>Además, TAJÍN® ha desarrollado programas de educación nutricional en escuelas y comunidades, enseñando a niños y adultos la importancia de incorporar frutas y verduras en su dieta diaria. Estos programas han impactado positivamente a miles de familias, demostrando que el sabor puede ser el mejor aliado de la salud.</p>
+                    <p class="frase-final">"Hacer que lo saludable sepa bien es nuestra forma de contribuir a un mundo mejor."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-4">
+                <div style="text-align: center; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 2.5rem; color: #d50000;">🍎</div>
+                    <h3 style="margin: 15px 0 10px;">+30%</h3>
+                    <p style="color: #666;">de consumo de frutas en familias que usan TAJÍN® regularmente</p>
+                </div>
+            </div>
+            <div class="col-4">
+                <div style="text-align: center; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 2.5rem; color: #d50000;">🏫</div>
+                    <h3 style="margin: 15px 0 10px;">500+</h3>
+                    <p style="color: #666;">escuelas participan en nuestros programas de nutrición</p>
+                </div>
+            </div>
+            <div class="col-4">
+                <div style="text-align: center; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <div style="font-size: 2.5rem; color: #d50000;">🌱</div>
+                    <h3 style="margin: 15px 0 10px;">100%</h3>
+                    <p style="color: #666;">ingredientes naturales, sin conservadores artificiales</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SECCIÓN 2: SOSTENIBILIDAD Y CAMPO MEXICANO -->
+<section class="section sostenibilidad" id="sostenibilidad" style="background: #fffaf0;">
+    <div class="container">
+        <h2 class="title">Sostenibilidad y Apoyo al Campo Mexicano</h2>
+        <div class="divider"></div>
+
+        <div class="row flex-reverse-mobile">
+            <div class="col-6 order-2 order-md-1">
+                <div class="historia-texto-pro">
+                    <p><strong>De la tierra a tu mesa, con respeto por el origen</strong></p>
+                    <p>TAJÍN® sabe que su sabor único viene de la tierra mexicana. Por eso, desde hace más de tres décadas, la empresa ha trabajado mano a mano con agricultores locales, especialmente en la región de Yahualica, Jalisco, de donde proviene el icónico Chile de Árbol que da carácter a la receta original.</p>
+                    <p>A través de programas de agricultura sustentable, TAJÍN® ha impulsado prácticas que cuidan el suelo, el agua y la biodiversidad de las regiones productoras. Se han implementado sistemas de riego eficientes, rotación de cultivos y técnicas orgánicas que garantizan chiles de la más alta calidad sin dañar el ecosistema.</p>
+                    <p>Además, la empresa ha creado su propio Centro de Investigación Genética en Tala, Jalisco, donde científicos mexicanos trabajan en el desarrollo de semillas más resistentes y nutritivas. Este centro no solo asegura la calidad del producto, sino que también genera conocimiento que se comparte con los agricultores de la región, elevando la productividad y la calidad de vida de las comunidades rurales.</p>
+                    <p>El compromiso con el campo mexicano va más allá: TAJÍN® garantiza precios justos a los productores, fomenta la organización comunitaria y apoya proyectos de infraestructura en las comunidades agrícolas. Cada botella de TAJÍN® lleva consigo el trabajo y el orgullo de cientos de familias campesinas mexicanas.</p>
+                    <p class="frase-final">"Cuidar el campo es cuidar nuestro sabor, nuestra identidad y nuestro futuro."</p>
+                </div>
+            </div>
+            <div class="col-6 order-1 order-md-2">
+                <div class="historia-img">
+                    <img src="assets/img/21.jpg" alt="Campo mexicano y cultivo de chile" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SECCIÓN 3: PRESENCIA GLOBAL Y ORGULLO MEXICANO -->
+<section class="section presencia-global" id="presencia-global">
+    <div class="container">
+        <h2 class="title">Presencia Global: México en el Mundo</h2>
+        <div class="divider"></div>
+
+        <div class="row">
+            <div class="col-6">
+                <div class="historia-img">
+                    <img src="assets/img/25.jpg" alt="TAJÍN alrededor del mundo" loading="lazy">
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="historia-texto-pro">
+                    <p><strong>De México para el mundo, con orgullo</strong></p>
+                    <p>Hoy, TAJÍN® está presente en más de 65 países, desde Estados Unidos y Canadá hasta Japón, Australia, los Emiratos Árabes y prácticamente toda Europa. Lo que comenzó como un sueño en una cocina mexicana se ha convertido en un fenómeno cultural global.</p>
+                    <p>El éxito internacional de TAJÍN® no es casualidad. Es el resultado de décadas de trabajo, de entender los mercados, de adaptarse a los paladares sin perder la esencia. En cada país donde llega, TAJÍN® se convierte en un embajador de la cultura mexicana, llevando no solo un producto, sino una forma de entender la comida: con sabor, con pasión y con tradición.</p>
+                    <p>En Estados Unidos, TAJÍN® es tan popular que celebridades, chefs reconocidos y deportistas de alto rendimiento lo consumen y recomiendan sin que medie publicidad pagada. Es lo que la marca llama con orgullo una "Love Brand": un producto que la gente ama genuinamente, que forma parte de su día a día y que recomienda por convicción.</p>
+                    <p>En Europa, TAJÍN® ha conquistado paladares acostumbrados a sabores más sutiles, demostrando que la cocina mexicana puede trascender fronteras. En Asia, la combinación de ácido, salado y picante ha encontrado un público entusiasta que valora la complejidad de sus notas de sabor.</p>
+                    <p>Pero más allá de los números, lo más valioso es que TAJÍN® ha logrado algo que pocas marcas consiguen: ser reconocido como un símbolo de orgullo mexicano. En cada hogar, en cada país, una botella de TAJÍN® es un pedazo de México.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="presencia-datos" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 50px;">
+            <div style="background: linear-gradient(135deg, #d50000, #ff4d4d); padding: 20px 30px; border-radius: 50px; color: white; text-align: center;">
+                <strong style="font-size: 2rem;">65+</strong><br>Países
+            </div>
+            <div style="background: linear-gradient(135deg, #d50000, #ff4d4d); padding: 20px 30px; border-radius: 50px; color: white; text-align: center;">
+                <strong style="font-size: 2rem;">4</strong><br>Continentes
+            </div>
+            <div style="background: linear-gradient(135deg, #d50000, #ff4d4d); padding: 20px 30px; border-radius: 50px; color: white; text-align: center;">
+                <strong style="font-size: 2rem;">30+</strong><br>Años de historia
+            </div>
+        </div>
+    </div>
+</section>
+<!-- SECCIÓN 4: CULTURA, TRADICIÓN Y FUTURO -->
+<section class="section cultura-futuro" id="cultura-futuro" style="background: #fffaf0;">
+    <div class="container">
+        <h2 class="title">Cultura, Tradición y el Futuro del Sabor</h2>
+        <div class="divider"></div>
+
+        <div class="row flex-reverse-mobile">
+            <div class="col-6 order-2 order-md-1">
+                <div class="historia-texto-pro">
+                    <p><strong>Honrar el pasado, construir el futuro</strong></p>
+                    <p>TAJÍN® sabe que su éxito no sería posible sin las raíces que lo sostienen. Por eso, la marca ha asumido el compromiso de preservar y difundir las tradiciones culinarias de México. A través de alianzas con cocineros tradicionales, antropólogos gastronómicos y comunidades indígenas, TAJÍN® documenta y comparte recetas ancestrales que de otra forma podrían perderse.</p>
+                    <p>El "Chilelier", una figura única en la empresa, es un ejemplo de esta pasión por la tradición. Así como existe el sommelier para el vino, en TAJÍN® existen expertos capaces de identificar distintas notas de sabor en los chiles: desde notas achocolatadas hasta matices terrosos, frutales o ahumados. Estos especialistas preservan el conocimiento ancestral sobre los chiles mexicanos y lo aplican para garantizar la calidad de cada lote.</p>
+                    <p>Pero mirar al pasado no significa quedarse en él. TAJÍN® invierte constantemente en innovación, explorando nuevas formas de llevar el sabor mexicano a más personas. Desde presentaciones prácticas hasta nuevos formatos, la marca se reinventa sin perder su esencia.</p>
+                    <p>El futuro de TAJÍN® es tan prometedor como su historia. La empresa continúa expandiéndose a nuevos mercados, explorando innovaciones en el mundo de los chiles y, sobre todo, manteniendo vivo el espíritu que la vio nacer: el de compartir el sabor de México con el mundo, uniendo familias alrededor de la mesa, tal como lo hacía Mamá Necha con su salsa de siete chiles.</p>
+                    <p class="frase-final">"El sabor de México no tiene fronteras, y mientras haya una botella de TAJÍN®, habrá un pedazo de nuestra tierra en cada hogar del mundo."</p>
+                </div>
+            </div>
+            <div class="col-6 order-1 order-md-2">
+                <div class="historia-img">
+                    <img src="assets/img/21.jpg" alt="Tradición y futuro de TAJÍN" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="cita-cultural" style="margin-top: 50px; text-align: center; padding: 40px; background: white; border-radius: 30px;">
+            <span style="font-size: 3rem; color: #d50000;">"</span>
+            <p style="font-size: 1.2rem; font-style: italic; max-width: 800px; margin: 0 auto; color: #333;">
+                TAJÍN® no es solo una salsa. Es la historia de una familia, el sabor de una tierra, el orgullo de un pueblo y la invitación a descubrir que la comida, cuando se hace con amor y tradición, puede unir al mundo entero.
+            </p>
+            <span style="font-size: 3rem; color: #d50000; display: inline-block; margin-top: 10px;">"</span>
+            <p style="margin-top: 20px; font-weight: bold; color: #d50000;">— Horacio, fundador de TAJÍN®</p>
+        </div>
+    </div>
+</section>
+<footer>
+    LA HISTORIA DE TAJÍN ® — Legado y Tradición Mexicana
+</footer>
+
+<script>
+// Cambio de navbar al hacer scroll + manejo suave para móviles
+window.addEventListener('scroll', function() {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 30) {
+        navbar.classList.add('solid');
+        navbar.classList.remove('transparent');
+    } else {
+        navbar.classList.add('transparent');
+        navbar.classList.remove('solid');
+    }
+});
+
+// Asegurar que al cargar si hay scroll ya esté sólido
+document.addEventListener('DOMContentLoaded', function() {
+    if (window.scrollY > 30) {
+        document.getElementById('navbar').classList.add('solid');
+        document.getElementById('navbar').classList.remove('transparent');
+    }
+    
+    // Opcional: scroll suave para enlaces internos
+    document.querySelectorAll('.menu a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const offsetTop = targetElement.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+});
+</script>
+</body>
+<script>
+// Sistema de carga de imágenes con múltiples rutas
+(function() {
+    // Rutas base posibles según el dispositivo
+    const rutasBase = [
+        '',  // Ruta relativa normal
+        './',  // Ruta con ./
+        '/storage/emulated/0/TAJIN_WEB/',  // Ruta Android interna
+        '/sdcard/TAJIN_WEB/',  // Ruta SD card
+        'file:///storage/emulated/0/TAJIN_WEB/',  // Protocolo file://
+    ];
+    
+    // Función para probar si una imagen existe
+    function imagenExiste(url, callback) {
+        const img = new Image();
+        img.onload = function() { callback(true); };
+        img.onerror = function() { callback(false); };
+        img.src = url;
+    }
+    
+    // Función para encontrar la primera ruta válida
+    function encontrarRutaValida(nombreArchivo, rutas, index, callback) {
+        if (index >= rutas.length) {
+            callback(null);
+            return;
+        }
+        
+        const rutaCompleta = rutas[index] + nombreArchivo;
+        imagenExiste(rutaCompleta, function(existe) {
+            if (existe) {
+                callback(rutaCompleta);
+            } else {
+                encontrarRutaValida(nombreArchivo, rutas, index + 1, callback);
+            }
+        });
+    }
+    
+    // Procesar todas las imágenes
+    document.addEventListener('DOMContentLoaded', function() {
+        const imagenes = document.querySelectorAll('img');
+        
+        imagenes.forEach(img => {
+            const rutaOriginal = img.getAttribute('src');
+            const nombreArchivo = rutaOriginal.split('/').pop();
+            
+            // Construir rutas completas para probar
+            const rutasAProbar = rutasBase.map(base => {
+                if (base === '' || base === './') {
+                    return rutaOriginal;
+                }
+                return base + 'assets/img/' + nombreArchivo;
+            });
+            
+            // Probar rutas
+            encontrarRutaValida(nombreArchivo, rutasBase.map(base => 
+                base + 'assets/img/'
+            ), 0, function(rutaValida) {
+                if (rutaValida) {
+                    img.src = rutaValida;
+                    console.log('✅ Imagen cargada:', rutaValida);
+                } else {
+                    console.warn('❌ No se pudo cargar:', nombreArchivo);
+                    // Opcional: mostrar un placeholder
+                    img.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect fill="%23ddd" width="100" height="100"/%3E%3Ctext x="50" y="50" text-anchor="middle" dy=".3em" fill="%23999"%3E❌%3C/text%3E%3C/svg%3E';
+                }
+            });
+        });
+    });
+})();
+</script>
+</html>
